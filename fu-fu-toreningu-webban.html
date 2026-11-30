@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<title>夫婦トレーニング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF6EA;
+    --bg2:#FFEEDD;
+    --card:#FFFFFF;
+    --ink:#33302B;
+    --ink-soft:#6B645A;
+    --line:#F0DFC8;
+    --coral:#E4572E;
+    --coral-soft:#FFE3D6;
+    --teal:#0E7C6B;
+    --teal-soft:#D8F0E9;
+    --sun:#F2A007;
+    --sun-soft:#FDEBC8;
+    --radius:18px;
+    --shadow:0 6px 20px rgba(180,110,40,.10);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:linear-gradient(180deg,var(--bg) 0%,#FFFDF8 340px);
+    color:var(--ink);
+    font-family:"M PLUS Rounded 1c",system-ui,-apple-system,"Hiragino Maru Gothic ProN",sans-serif;
+    line-height:1.55;
+  }
+  button,[role="button"],select,input,textarea{min-height:44px}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 90px}
+
+  /* ---------- 合言葉（初回のみ） ---------- */
+  #gate{
+    position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#FFE9D2,#FFF6EA 55%,#E2F3EE);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  #gate[hidden]{display:none}
+  .gate-card{background:#fff;border-radius:24px;box-shadow:0 14px 40px rgba(180,110,40,.18);
+    padding:28px 22px;max-width:420px;width:100%;text-align:center}
+  .gate-card .mark{font-size:40px}
+  .gate-card h1{font-family:"Zen Maru Gothic",sans-serif;font-size:24px;margin:8px 0 6px}
+  .gate-card p{color:var(--ink-soft);font-size:14px;margin:0 0 16px}
+  .gate-card label{display:block;text-align:left;font-size:13px;font-weight:700;margin:12px 0 4px}
+  .gate-card input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#FFFDF8}
+  .gate-card input:focus{outline:none;border-color:var(--coral)}
+  .gate-btn{width:100%;margin-top:18px;border:none;border-radius:999px;background:var(--coral);color:#fff;
+    font-size:16px;font-weight:800;padding:12px}
+  .gate-err{color:#C22F1B;font-size:13px;min-height:20px;margin-top:8px;font-weight:700}
+  .gate-note{font-size:12px;color:var(--ink-soft);margin-top:10px}
+
+  /* ---------- ヘッダー ---------- */
+  header.top{padding:6px 2px 2px}
+  header.top[hidden]{display:none}
+  header.top h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:30px;margin:0;letter-spacing:.02em}
+  header.top h1 .accent{color:var(--coral)}
+  header.top .sub{color:var(--ink-soft);font-size:14px;margin:2px 0 0;font-weight:500}
+  .today-line{margin-top:8px;font-size:13px;font-weight:700;color:var(--teal)}
+
+  /* ---------- 2人のプロフィール ---------- */
+  .profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .profile{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 12px;border-top:6px solid var(--coral)}
+  .profile.emi{border-top-color:var(--teal)}
+  .profile .name{font-family:"Zen Maru Gothic",sans-serif;font-size:20px;font-weight:900}
+  .profile .meta{font-size:13px;color:var(--ink-soft);font-weight:700}
+  .profile .height{margin-top:8px;display:flex;align-items:baseline;gap:4px}
+  .profile .height .num{font-size:30px;font-weight:800;line-height:1}
+  .profile .height .unit{font-size:13px;color:var(--ink-soft);font-weight:700}
+  .profile .badge{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--coral-soft);color:#A83A17}
+  .profile.emi .badge{background:var(--teal-soft);color:#0A5A4E}
+  .profile .week{margin-top:8px;font-size:13px;font-weight:700}
+  .profile .week span{color:var(--coral)}
+  .profile.emi .week span{color:var(--teal)}
+  .profile .latest{font-size:12px;color:var(--ink-soft);margin-top:2px}
+
+  /* ---------- 人の切り替え ---------- */
+  .person-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:2px solid var(--line);
+    border-radius:999px;padding:5px;margin-top:18px;box-shadow:var(--shadow)}
+  .person-switch button{border:none;border-radius:999px;background:transparent;font-size:16px;font-weight:800;color:var(--ink-soft);padding:8px}
+  .person-switch button.on-shin{background:var(--coral);color:#fff}
+  .person-switch button.on-emi{background:var(--teal);color:#fff}
+  .switch-note{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:6px}
+
+  /* ---------- タブ ---------- */
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);
+    border-top:1px solid var(--line);display:flex;justify-content:center;backdrop-filter:blur(6px)}
+  nav.tabs .inner{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:860px}
+  nav.tabs button{border:none;background:transparent;padding:10px 4px 12px;font-size:14px;font-weight:800;color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:2px}
+  nav.tabs button .ico{font-size:20px;line-height:1}
+  nav.tabs button.active{color:var(--coral)}
+
+  section.view{margin-top:20px}
+  section.view[hidden]{display:none}
+  h2.sec{font-family:"Zen Maru Gothic",sans-serif;font-size:20px;font-weight:900;margin:0 0 4px}
+  .sec-sub{font-size:13px;color:var(--ink-soft);margin:0 0 12px}
+
+  /* ---------- 今日のメニュー ---------- */
+  .prog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .prog-chip{font-size:13px;font-weight:800;background:var(--sun-soft);color:#8A5A00;border-radius:999px;padding:5px 12px}
+  .ex-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .ex{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+  .ex .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--coral-soft);color:#A83A17;
+    font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+  body[data-person="emi"] .ex .no{background:var(--teal-soft);color:#0A5A4E}
+  .ex .body{flex:1;min-width:0}
+  .ex .exname{font-weight:800;font-size:16px}
+  .ex .dose{font-size:14px;color:var(--ink-soft);font-weight:700}
+  .ex .point{font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .ex[data-open]{cursor:pointer}
+  .ex .thumb{flex:0 0 auto;width:58px;height:46px;color:var(--coral);align-self:center}
+  body[data-person="emi"] .ex .thumb{color:var(--teal)}
+  .ex .thumb svg{width:100%;height:100%;display:block}
+  .ex .done-btn{flex:0 0 auto;border:2px solid var(--line);background:#FFFDF8;border-radius:999px;
+    font-weight:800;font-size:14px;padding:6px 14px;color:var(--ink-soft);min-height:44px}
+  .ex.done{outline:2px solid var(--teal);outline-offset:-2px}
+  .ex.done .done-btn{background:var(--teal);border-color:var(--teal);color:#fff}
+  .progress-line{margin-top:14px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
+  .progress-line .bar{height:12px;border-radius:999px;background:#F3E7D3;overflow:hidden;margin-top:6px}
+  .progress-line .fill{height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));width:0%;transition:width .3s}
+  .progress-line .txt{font-weight:800;font-size:14px}
+  .partner-note{margin-top:10px;font-size:14px;font-weight:700;background:var(--teal-soft);border-radius:12px;padding:10px 12px;color:#0A5A4E}
+  body[data-person="emi"] .partner-note{background:var(--coral-soft);color:#A83A17}
+  /* ---------- 種目の詳細 ---------- */
+  .back-btn{border:2px solid var(--line);background:#fff;border-radius:999px;font-weight:800;font-size:14px;padding:8px 16px;color:var(--ink)}
+  .detail-art{margin-top:12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;color:var(--coral)}
+  body[data-person="emi"] .detail-art{color:var(--teal)}
+  .detail-art svg{width:100%;height:auto;display:block}
+  .detail-dose{font-size:18px;font-weight:800;margin:4px 0 0}
+  .detail-done-btn{width:100%;margin-top:14px;border:none;border-radius:999px;background:var(--coral);color:#fff;font-size:17px;font-weight:800;padding:14px}
+  body[data-person="emi"] .detail-done-btn{background:var(--teal)}
+
+  /* ---------- イラストのアニメーション ----------
+     動きはSVG内のSMIL（animateTransform）で付ける。CSSアニメーションは
+     iOS SafariでSVG要素に効かず静止画になるため使わない（下のART定義を参照）。 */
+
+  /* ---------- 週間メニュー ---------- */
+  .week-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .day{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
+  .day.today{outline:2px solid var(--sun);outline-offset:-2px}
+  .day .dhead{display:flex;justify-content:space-between;align-items:center}
+  .day .dname{font-weight:800;font-size:16px}
+  .day .today-tag{font-size:11px;font-weight:800;background:var(--sun);color:#fff;border-radius:999px;padding:2px 8px}
+  .day .dmenu{font-size:14px;color:var(--ink-soft);margin-top:2px}
+  .day.rest .dname{color:var(--ink-soft)}
+
+  /* ---------- 記録 ---------- */
+  .form-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 14px;margin-top:12px}
+  .form-card label{display:block;font-size:13px;font-weight:800;margin:12px 0 4px}
+  .form-card label:first-child{margin-top:0}
+  .form-card input,.form-card select,.form-card textarea{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#FFFDF8;font-family:inherit}
+  .form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:none;border-color:var(--coral)}
+  .form-card textarea{min-height:64px;resize:vertical}
+  .save-btn{width:100%;margin-top:16px;border:none;border-radius:999px;background:var(--coral);color:#fff;font-size:16px;font-weight:800;padding:12px}
+  body[data-person="emi"] .save-btn{background:var(--teal)}
+  .saved-msg{text-align:center;font-weight:800;color:var(--teal);min-height:22px;margin-top:8px;font-size:14px}
+  .hist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .hist li{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
+  .hist .hhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
+  .hist .who-shin{color:var(--coral)} .hist .who-emi{color:var(--teal)}
+  .hist .hbody{font-size:14px;color:var(--ink-soft);margin-top:2px}
+  .hist .del{border:none;background:transparent;color:#B0562F;font-size:13px;font-weight:700;text-decoration:underline;padding:6px 8px;min-height:36px}
+  .empty{background:#fff;border:2px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center;color:var(--ink-soft);font-weight:700;margin-top:12px}
+  .both-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .both-summary .bs{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
+  .both-summary .bs .n{font-weight:900;font-family:"Zen Maru Gothic",sans-serif}
+  .both-summary .bs .v{font-size:22px;font-weight:800}
+  .both-summary .bs .v small{font-size:12px;color:var(--ink-soft)}
+
+  footer.note{margin-top:26px;font-size:12px;color:var(--ink-soft);text-align:center}
+  @media (max-width:560px){
+    .profiles{grid-template-columns:1fr 1fr;gap:8px}
+    .profile .height .num{font-size:25px}
+    .profile .name{font-size:17px}
+    header.top h1{font-size:26px}
+    .both-summary{grid-template-columns:1fr 1fr;gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .progress-line .fill{transition:none}
+    /* イラストのSMILはJS側（applyMotionPref）で止める */
+  }
+</style>
+</head>
+<body data-person="shinichi">
+
+<!-- 初回だけの合言葉（アカウント・ログイン画面なし。質問に答えて入る） -->
+<div id="gate" hidden>
+  <div class="gate-card">
+    <div class="mark" aria-hidden="true">🏃‍♂️🏃‍♀️</div>
+    <h1>夫婦トレーニング</h1>
+    <p>はじめに、合言葉の質問に答えてください。<br>この端末では、次回から入力はいりません。</p>
+    <form id="gate-form" autocomplete="off">
+      <label for="pass1">質問：子供の名前は？（カタカナ）</label>
+      <input id="pass1" type="text" inputmode="text" autocomplete="off" required placeholder="カタカナで入力">
+      <div class="gate-err" id="gate-err" role="alert"></div>
+      <button class="gate-btn" type="submit">入る</button>
+      <div class="gate-note">合言葉が合えば、この端末では次回からそのまま開けます。</div>
+    </form>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header class="top" id="app-header">
+    <h1>夫婦<span class="accent">トレーニング</span></h1>
+    <p class="sub">今日も2人で、無理なく、楽しく続けよう。</p>
+    <div class="today-line" id="today-line"></div>
+  </header>
+
+  <!-- ホーム（2人のカードと切り替えは、この画面の中だけに置く） -->
+  <section class="view" id="view-home">
+    <!-- トップ：2人の身長・年齢・今週の頑張り（ホームのみ） -->
+    <div class="profiles" id="profiles" style="margin-top:2px"></div>
+    <!-- 入力する人の切り替え（トップページのみ） -->
+    <div class="person-switch" role="group" aria-label="入力する人">
+      <button type="button" id="sw-shin">シンイチ</button>
+      <button type="button" id="sw-emi">エミ</button>
+    </div>
+    <div class="switch-note" style="margin-bottom:14px">入力・記録は、選んだ人の分として残ります。</div>
+    <div class="prog-head">
+      <h2 class="sec" id="prog-title">今日のメニュー</h2>
+      <span class="prog-chip" id="prog-chip"></span>
+    </div>
+    <p class="sec-sub" id="prog-sub"></p>
+    <ol class="ex-list" id="ex-list"></ol>
+    <div class="progress-line">
+      <div class="txt" id="progress-txt">今日は 0 / 0 種目</div>
+      <div class="bar"><div class="fill" id="progress-fill"></div></div>
+    </div>
+    <div class="partner-note" id="partner-note"></div>
+  </section>
+
+  <!-- 種目の詳細（イラスト＋完了ボタン） -->
+  <section class="view" id="view-detail" hidden>
+    <button type="button" class="back-btn" id="detail-back">← メニューにもどる</button>
+    <div class="detail-art" id="detail-art"></div>
+    <h2 class="sec" id="detail-name" style="margin-top:14px"></h2>
+    <p class="detail-dose" id="detail-dose"></p>
+    <p class="sec-sub" id="detail-point"></p>
+    <button type="button" class="detail-done-btn" id="detail-done">できた！</button>
+  </section>
+
+  <!-- 週間メニュー -->
+  <section class="view" id="view-menu" hidden>
+    <h2 class="sec" id="menu-title">1週間のメニュー</h2>
+    <p class="sec-sub" id="menu-sub"></p>
+    <div class="week-list" id="week-list"></div>
+  </section>
+
+  <!-- 記録 -->
+  <section class="view" id="view-record" hidden>
+    <h2 class="sec">記録をつける</h2>
+    <p class="sec-sub" id="record-sub"></p>
+    <form class="form-card" id="record-form">
+      <label for="f-date">日付</label>
+      <input id="f-date" type="date" required>
+      <label for="f-weight">体重（kg）</label>
+      <input id="f-weight" type="number" step="0.1" min="20" max="250" inputmode="decimal" placeholder="例：72.5">
+      <label for="f-cond">今日の調子</label>
+      <select id="f-cond">
+        <option value="よい">よい</option>
+        <option value="ふつう" selected>ふつう</option>
+        <option value="つかれた">つかれた</option>
+        <option value="休んだ">今日は休んだ</option>
+      </select>
+      <label for="f-memo">メモ（任意）</label>
+      <textarea id="f-memo" placeholder="歩いた時間、気づいたことなど"></textarea>
+      <button class="save-btn" type="submit">記録を保存する</button>
+      <div class="saved-msg" id="saved-msg" role="status"></div>
+    </form>
+
+    <h2 class="sec" style="margin-top:24px">2人の今週</h2>
+    <div class="both-summary" id="both-summary"></div>
+
+    <h2 class="sec" style="margin-top:24px">これまでの記録</h2>
+    <ul class="hist" id="hist-list"></ul>
+    <div class="empty" id="hist-empty">まだ記録がありません。今日の分から残していきましょう。</div>
+  </section>
+
+</div>
+
+<nav class="tabs" id="tabs" hidden>
+  <div class="inner">
+    <button type="button" data-view="home" class="active"><span class="ico">🏠</span>ホーム</button>
+    <button type="button" data-view="menu"><span class="ico">📋</span>メニュー</button>
+    <button type="button" data-view="record"><span class="ico">✏️</span>記録</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 基本データ（誕生日は年齢計算のためだけに使い、画面には年齢だけ出す） ===== */
+  var PEOPLE = {
+    shinichi: {
+      key:"shinichi", name:"シンイチ", sex:"男性", birth:"1977-06-28", height:182,
+      color:"shin"
+    },
+    emi: {
+      key:"emi", name:"エミ", sex:"女性", birth:"1967-03-03", height:149,
+      color:"emi"
+    }
+  };
+  var ORDER = ["shinichi","emi"];
+
+  function ageOf(birthStr, on){
+    var b = birthStr.split("-");
+    var by=+b[0], bm=+b[1], bd=+b[2];
+    var age = on.getFullYear()-by;
+    var m = on.getMonth()+1, d = on.getDate();
+    if (m < bm || (m===bm && d < bd)) age--;
+    return age;
+  }
+  function intensityOf(person, age){
+    if (person.key==="shinichi"){
+      if (age < 50) return "中強度・しっかり動く";
+      if (age < 65) return "中強度・関節に配慮";
+      return "低〜中強度・無理なく継続";
+    }
+    if (age < 60) return "低〜中強度・バランス重視";
+    if (age < 70) return "低負荷・バランス重視";
+    return "低負荷・ゆっくり安全に";
+  }
+
+  /* ===== メニュー（曜日で内容が変わるローテーション／年齢帯で量を調整） =====
+     パターンの割り当て（週の index：月=0 … 日=6）
+       月=lower（下半身）／火=walkA（歩く＋ストレッチ・軽め）／水=お休み
+       木=lowerCore（下半身＋体幹）／金=walkB（歩く＋ストレッチ）
+       土=lowerLong（下半身＋長めに歩く）／日=お休み */
+  var PATTERN_BY_DAY = ["lower","walkA",null,"lowerCore","walkB","lowerLong",null];
+  function programFor(person, wi){
+    if (wi==null) wi = weekIndex(new Date());
+    var age = ageOf(person.birth, new Date());
+    var pat = PATTERN_BY_DAY[wi];
+    if (!pat) return [];
+    if (person.key==="shinichi"){
+      var hard = age < 50;
+      var S = {
+        squat:{name:"スクワット", art:"squat", dose: hard?"12回 × 3セット":"10回 × 3セット", point:"膝がつま先より前に出ないように、お尻を後ろへ。"},
+        bridge:{name:"ヒップリフト", art:"bridge", dose:"15回 × 3セット", point:"お尻を締めながら腰を持ち上げて、ゆっくり下ろす。"},
+        lunge:{name:"ランジ（左右）", art:"lunge", dose: hard?"8回ずつ × 2セット":"6回ずつ × 2セット", point:"歩幅は小さめでOK。ふらついたら椅子につかまる。"},
+        calf:{name:"カーフレイズ（かかと上げ）", art:"calf", dose:"15回 × 2セット", point:"壁に手をついて、かかとをゆっくり上げ下げ。"},
+        deadbug:{name:"デッドバグ（体幹）", art:"deadbug", dose:"10回 × 2セット", point:"仰向けで手足をゆっくり動かす。腰を床につけたまま。"},
+        balance:{name:"片脚バランス", art:"balance", dose:"左右 20秒ずつ × 2回", point:"壁や椅子のそばで。ふらついたらすぐ手をつく。"},
+        march:{name:"その場足踏み", art:"march", dose:"1分 × 2回", point:"腕を振って、太ももを無理のない高さまで上げる。"},
+        shoulder:{name:"肩のストレッチ", art:"shoulder", dose:"左右 20秒ずつ", point:"腕を胸の前で抱えるようにして、肩の後ろを伸ばす。痛くない範囲で。"},
+        sidestretch:{name:"体側のストレッチ", art:"sidestretch", dose:"左右 15秒ずつ × 2回", point:"片手を頭の上へ伸ばして、体の横を気持ちよく伸ばす。"},
+        hamstring:{name:"太もも裏のストレッチ", art:"hamstring", dose:"左右 20秒ずつ", point:"座って脚を伸ばし、背筋を伸ばしたまま少し前に倒れる。反動はつけない。"}
+      };
+      if (pat==="lower") return [S.squat, S.lunge, S.bridge, S.calf,
+        {name:"ウォーキング", art:"walk", dose:"10分", point:"仕上げに軽く歩く。呼吸を整えながら。"}];
+      if (pat==="walkA") return [
+        {name:"ウォーキング", art:"walk", dose: hard?"20分":"15〜20分", point:"少し息が弾むくらいの速さで。"},
+        S.march, S.shoulder, S.sidestretch, S.hamstring];
+      if (pat==="lowerCore") return [S.squat, S.bridge, S.deadbug, S.calf,
+        {name:"ウォーキング", art:"walk", dose:"10分", point:"仕上げに軽く歩いて整える。"}];
+      if (pat==="walkB") return [
+        {name:"ウォーキング", art:"walk", dose: hard?"20分":"15〜20分", point:"会話できるくらいのペースで、気持ちよく。"},
+        {name:"カーフレイズ（かかと上げ）", art:"calf", dose:"12回 × 2セット", point:"壁に手をついて、かかとをゆっくり上げ下げ。軽めでOK。"},
+        S.balance, S.shoulder, S.hamstring];
+      /* lowerLong */
+      return [S.squat, S.lunge, S.bridge, S.calf,
+        {name:"ウォーキング", art:"walk", dose: hard?"30分":"25分", point:"今日は少し長めに。景色を楽しみながら歩く。"}];
+    }
+    var gentler = age >= 60;
+    var E = {
+      chair:{name:"椅子スクワット", art:"chair", dose: gentler?"10回 × 2セット":"12回 × 2セット", point:"椅子に軽く座るように。立ち上がる時に息を吐く。"},
+      bridge:{name:"ヒップリフト", art:"bridge", dose:"12回 × 2セット", point:"仰向けでお尻を持ち上げる。腰を反らしすぎない。"},
+      calf:{name:"かかと上げ", art:"calf", dose:"12回 × 2セット", point:"椅子の背につかまって、ゆっくり上げ下げ。"},
+      wallpush:{name:"壁腕立て伏せ", art:"wallpush", dose: gentler?"8回 × 2セット":"10回 × 2セット", point:"壁に手をついて、ゆっくり押して戻す。きつい日は省いてOK。"},
+      balance:{name:"片脚バランス", art:"balance", dose:"左右 20秒ずつ × 2回", point:"必ず椅子や壁のそばで。ふらついたらすぐ手をつく。"},
+      deadbug:{name:"デッドバグ（体幹）", art:"deadbug", dose:"8回 × 2セット", point:"仰向けで手足をゆっくり動かす。腰を床につけたまま、無理のない範囲で。"},
+      march:{name:"その場足踏み", art:"march", dose:"1分 × 2回", point:"椅子や壁につかまってOK。足を軽く上げるだけで十分。"},
+      shoulder:{name:"肩のストレッチ", art:"shoulder", dose:"左右 20秒ずつ", point:"腕を胸の前で抱えるようにして、肩の後ろを伸ばす。痛くない範囲で。"},
+      sidestretch:{name:"体側のストレッチ", art:"sidestretch", dose:"左右 15秒ずつ × 2回", point:"片手を頭の上へ伸ばして、体の横を気持ちよく伸ばす。"},
+      hamstring:{name:"太もも裏のストレッチ", art:"hamstring", dose:"左右 20秒ずつ", point:"座って脚を伸ばし、背筋を伸ばしたまま少し前に倒れる。反動はつけない。"}
+    };
+    if (pat==="lower") return [E.chair, E.bridge, E.calf, E.balance,
+      {name:"ウォーキング", art:"walk", dose:"10分", point:"仕上げに軽く歩く。会話できるペースで。"}];
+    if (pat==="walkA") return [
+      {name:"ウォーキング", art:"walk", dose: gentler?"15分":"15〜20分", point:"会話できるくらいのペースで、気持ちよく。"},
+      E.march, E.shoulder, E.sidestretch, E.hamstring];
+    if (pat==="lowerCore") return [E.chair, E.bridge, E.deadbug, E.wallpush,
+      {name:"ウォーキング", art:"walk", dose:"10分", point:"仕上げに軽く歩いて整える。"}];
+    if (pat==="walkB") return [
+      {name:"ウォーキング", art:"walk", dose: gentler?"15分":"15〜20分", point:"会話できるくらいのペースで、気持ちよく。"},
+      {name:"かかと上げ", art:"calf", dose:"10回 × 2セット", point:"椅子の背につかまって、ゆっくり。軽めでOK。"},
+      E.balance, E.shoulder, E.hamstring];
+    /* lowerLong */
+    return [E.chair, E.bridge, E.calf, E.wallpush,
+      {name:"ウォーキング", art:"walk", dose: gentler?"20分":"20〜25分", point:"今日は少し長めに。無理のないペースで景色を楽しみながら。"}];
+  }
+
+  var WEEK = [
+    {d:"月", t:"下半身の日", rest:false},
+    {d:"火", t:"ウォーキングとストレッチの日", rest:false},
+    {d:"水", t:"お休み（軽く散歩はOK）", rest:true},
+    {d:"木", t:"下半身＋体幹の日", rest:false},
+    {d:"金", t:"ウォーキングとストレッチの日", rest:false},
+    {d:"土", t:"下半身の日（少し長めに歩く）", rest:false},
+    {d:"日", t:"お休み", rest:true}
+  ];
+  function weekIndex(date){ return (date.getDay()+6)%7; } // 月=0
+
+  /* ===== 種目のイラスト（シンプルな線画SVG） ===== */
+  function fig(body){ return '<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>'; }
+  var GROUND='<line x1="8" y1="82" x2="112" y2="82" stroke="#E3D3B4" stroke-width="4"/>';
+  /* 動きはSMIL（animateTransform）で付ける：iOS Safariでも確実に動く方式。
+     EZ はCSSの ease-in-out と同じイージング（スプライン）。 */
+  var EZ="0.42 0 0.58 1";
+  function smT(values,keyTimes,dur,splines){
+    return '<animateTransform attributeName="transform" type="translate" values="'+values+'" keyTimes="'+keyTimes+'" calcMode="spline" keySplines="'+splines+'" dur="'+dur+'" repeatCount="indefinite"/>';
+  }
+  function smR(values,dur){
+    return '<animateTransform attributeName="transform" type="rotate" values="'+values+'" keyTimes="0;0.5;1" calcMode="spline" keySplines="'+EZ+';'+EZ+'" dur="'+dur+'" repeatCount="indefinite"/>';
+  }
+  var SM_DOWN=smT("0 0;0 9;0 0","0;0.5;1","2.8s",EZ+";"+EZ);
+  var SM_UP=smT("0 0;0 -7;0 0","0;0.5;1","2.8s",EZ+";"+EZ);
+  var SM_RISE=smT("0 0;0 -5;0 -5;0 0","0;0.45;0.6;1","2.4s",EZ+";0 0 1 1;"+EZ);
+  function smSwingA(cx,cy,dur){ return smR("11 "+cx+" "+cy+";-11 "+cx+" "+cy+";11 "+cx+" "+cy, dur||"1.6s"); }
+  function smSwingB(cx,cy,dur){ return smR("-11 "+cx+" "+cy+";11 "+cx+" "+cy+";-11 "+cx+" "+cy, dur||"1.6s"); }
+  function smLean(cx,cy){ return smR("0 "+cx+" "+cy+";-6 "+cx+" "+cy+";0 "+cx+" "+cy, "2.8s"); }
+  function smSway(cx,cy){ return smR("-2 "+cx+" "+cy+";2 "+cx+" "+cy+";-2 "+cx+" "+cy, "3.2s"); }
+  function smLift(cx,cy){ return smR("0 "+cx+" "+cy+";-13 "+cx+" "+cy+";0 "+cx+" "+cy, "3.2s"); }
+  var ART = {
+    /* スクワット：頭・胴・腕が下がって戻る */
+    squat: fig(GROUND
+      +'<g><circle cx="58" cy="15" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M58 23 L56 47"/><path d="M57 31 L85 37"/>'+SM_DOWN+'</g>'
+      +'<path d="M56 47 L74 59 L72 80"/><path d="M56 47 L43 61 L45 80"/>'),
+    /* 椅子スクワット：同じく上下に動く */
+    chair: fig(GROUND
+      +'<path d="M14 24 L14 55 L38 55" opacity=".45"/><path d="M16 55 L16 80 M36 55 L36 80" opacity=".45"/>'
+      +'<g><circle cx="68" cy="15" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M68 23 L66 47"/><path d="M67 31 L92 39"/>'+SM_DOWN+'</g>'
+      +'<path d="M66 47 L82 59 L80 80"/><path d="M66 47 L55 61 L57 80"/>'),
+    /* ヒップリフト：腰が持ち上がって下りる */
+    bridge: fig('<line x1="8" y1="80" x2="112" y2="80" stroke="#E3D3B4" stroke-width="4"/>'
+      +'<circle cx="19" cy="67" r="7" fill="currentColor" stroke="none"/>'
+      +'<path d="M29 71 L50 76"/>'
+      +'<g><path d="M26 70 L57 49"/><path d="M57 49 L79 56"/>'+SM_UP+'</g>'
+      +'<path d="M79 56 L79 78"/>'),
+    /* ランジ：上体が沈んで戻る */
+    lunge: fig(GROUND
+      +'<g><circle cx="56" cy="13" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M56 21 L54 45"/><path d="M55 29 L69 43"/><path d="M55 29 L43 41"/>'+SM_DOWN+'</g>'
+      +'<path d="M54 45 L75 55 L75 79"/><path d="M54 45 L37 59 L25 73"/>'),
+    /* かかと上げ：体全体がつま先立ちで上がって下りる（矢印も連動） */
+    calf: fig(GROUND
+      +'<path d="M16 22 L16 80" opacity=".45"/>'
+      +'<g><circle cx="55" cy="11" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M55 19 L55 47"/><path d="M54 31 L18 37"/>'
+      +'<path d="M55 47 L50 71 L43 77"/><path d="M55 47 L61 71 L68 77"/>'+SM_RISE+'</g>'
+      +'<g><path d="M92 58 L92 33 M85 41 L92 32 L99 41" stroke="#F2A007"/>'
+      +smT("0 2;0 -3;0 2","0;0.5;1","2.4s",EZ+";"+EZ)
+      +'<animate attributeName="opacity" values="0.45;1;0.45" keyTimes="0;0.5;1" calcMode="spline" keySplines="'+EZ+';'+EZ+'" dur="2.4s" repeatCount="indefinite"/></g>'),
+    /* デッドバグ：反対の手と脚が交互に伸び縮みする */
+    deadbug: fig('<line x1="8" y1="78" x2="112" y2="78" stroke="#E3D3B4" stroke-width="4"/>'
+      +'<circle cx="17" cy="65" r="7" fill="currentColor" stroke="none"/>'
+      +'<path d="M24 67 L68 67"/>'
+      +'<path d="M31 65 L25 41">'+smSwingA(31,65,"2.8s")+'</path>'
+      +'<path d="M63 65 L75 45 L94 49">'+smSwingB(63,65,"2.8s")+'</path>'
+      +'<path d="M68 67 L97 73"/>'),
+    /* ウォーキング：腕と脚が反対に振れる */
+    walk: fig(GROUND
+      +'<circle cx="62" cy="12" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M62 20 L57 46"/>'
+      +'<path d="M60 28 L77 39">'+smSwingA(60,28)+'</path>'
+      +'<path d="M60 28 L44 41">'+smSwingB(60,28)+'</path>'
+      +'<path d="M57 46 L75 59 L87 72">'+smSwingB(57,46)+'</path>'
+      +'<path d="M57 46 L42 62 L31 73">'+smSwingA(57,46)+'</path>'),
+    /* 壁腕立て伏せ：体全体が壁へ寄って戻る */
+    wallpush: fig(GROUND
+      +'<line x1="16" y1="8" x2="16" y2="82" stroke="#E3D3B4" stroke-width="7"/>'
+      +'<g>'
+      +'<circle cx="55" cy="17" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M51 25 L69 55"/><path d="M52 32 L18 37"/><path d="M53 38 L18 45"/>'
+      +'<path d="M69 55 L93 77"/><path d="M69 55 L84 79"/>'+smLean(88,79)+'</g>'),
+    /* 片脚バランス：体が小さく揺れ、上げた脚がさらに上がる */
+    balance: fig(GROUND
+      +'<path d="M13 28 L13 54 L35 54" opacity=".45"/><path d="M15 54 L15 80 M33 54 L33 80" opacity=".45"/>'
+      +'<g>'
+      +'<circle cx="67" cy="12" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M67 20 L67 48"/><path d="M67 28 L37 39"/><path d="M67 28 L89 35"/>'
+      +'<path d="M67 48 L67 80"/>'
+      +'<path d="M67 48 L83 57 L81 71">'+smLift(67,48)+'</path>'
+      +smSway(67,80)+'</g>'),
+    /* その場足踏み：腕と脚が交互に動く */
+    march: fig(GROUND
+      +'<circle cx="60" cy="12" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M60 20 L58 46"/>'
+      +'<path d="M59 28 L75 40">'+smSwingA(59,28)+'</path>'
+      +'<path d="M59 28 L44 41">'+smSwingB(59,28)+'</path>'
+      +'<path d="M58 46 L57 63 L71 69">'+smSwingA(58,46)+'</path>'
+      +'<path d="M58 46 L53 64 L53 80">'+smSwingB(58,46)+'</path>'),
+    /* 肩のストレッチ：腕を胸の前で抱えたまま体が小さく揺れる */
+    shoulder: fig(GROUND
+      +'<g>'
+      +'<circle cx="60" cy="12" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M60 20 L60 48"/>'
+      +'<path d="M59 27 L35 30"/>'
+      +'<path d="M60 34 L47 45 L38 32"/>'
+      +'<path d="M60 48 L53 80"/><path d="M60 48 L67 80"/>'+smSway(60,80)+'</g>'),
+    /* 体側のストレッチ：片手を頭上に伸ばし、体が左右に揺れる */
+    sidestretch: fig(GROUND
+      +'<g>'
+      +'<circle cx="58" cy="14" r="8" fill="currentColor" stroke="none"/>'
+      +'<path d="M59 22 L60 48"/>'
+      +'<path d="M59 24 L71 7 L80 12"/>'
+      +'<path d="M59 30 L43 42"/>'
+      +'<path d="M60 48 L53 80"/><path d="M60 48 L67 80"/>'+smSway(60,80)+'</g>'),
+    /* 太もも裏のストレッチ：座って脚を伸ばし、上体が前に倒れて戻る */
+    hamstring: fig('<line x1="8" y1="80" x2="112" y2="80" stroke="#E3D3B4" stroke-width="4"/>'
+      +'<circle cx="29" cy="33" r="8" fill="currentColor" stroke="none"/>'
+      +'<g>'
+      +'<path d="M32 41 L37 66"/><path d="M34 47 L64 59"/>'+smLean(37,66)+'</g>'
+      +'<path d="M37 68 L103 72"/>')
+  };
+
+  /* 端末の「視差効果を減らす」がオンの時だけSMILの動きを止める（通常設定では必ず動く） */
+  var REDUCED_MOTION = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function applyMotionPref(){
+    if (!REDUCED_MOTION) return;
+    var svgs=document.querySelectorAll("svg");
+    for (var i=0;i<svgs.length;i++){ if (svgs[i].pauseAnimations) svgs[i].pauseAnimations(); }
+  }
+
+  /* ===== 保存（WEB共有：GitHub の data.json と読み書き） =====
+     接続キー（トークン）を下の定数に入れると、記録はWEB側
+     （GitHubリポジトリ southlife-jp/training の data.json）に保存され、
+     2人の端末で同じ記録が見えるようになります。
+     キーが空の間は、端末内保存で動作します。キーはこの1か所だけに入れてください。 */
+  var GITHUB_TOKEN = "";
+  var GH_API = "https://api.github.com/repos/southlife-jp/training/contents/data.json";
+  var remoteSha = null;
+
+  var LS_REC="fuufu_records_v1", LS_HASH="fuufu_pass_hash", LS_OK="fuufu_unlocked";
+  var LS_PERSON="fuufu_last_person", LS_FAIL="fuufu_pass_fail", LS_LOCK="fuufu_pass_lock_until";
+  function loadRecords(){
+    try{ var r=JSON.parse(localStorage.getItem(LS_REC)||"[]"); return Array.isArray(r)?r:[]; }
+    catch(e){ return []; }
+  }
+  function saveRecords(list){
+    try{ localStorage.setItem(LS_REC, JSON.stringify(list)); }catch(e){}
+    pushRemote(list);
+  }
+  function ghHeaders(){
+    var h={"Accept":"application/vnd.github+json","Content-Type":"application/json"};
+    if (GITHUB_TOKEN) h["Authorization"]="Bearer "+GITHUB_TOKEN;
+    return h;
+  }
+  function b64enc(str){
+    var bytes=new TextEncoder().encode(str), bin="", i;
+    for (i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(b64){
+    var bin=atob(String(b64).replace(/\s/g,"")), bytes=new Uint8Array(bin.length), i;
+    for (i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function fetchRemoteFile(){
+    return fetch(GH_API,{headers:ghHeaders()}).then(function(res){
+      if (!res.ok) return null;
+      return res.json();
+    }).catch(function(){ return null; });
+  }
+  /* 起動時：WEB側の最新を取り込む（キーが空の間は何もしない） */
+  function syncFromRemote(){
+    if (!GITHUB_TOKEN || !window.fetch) return;
+    fetchRemoteFile().then(function(j){
+      if (!j || j.content==null) return;
+      remoteSha=j.sha||null;
+      try{
+        var arr=JSON.parse(b64dec(j.content));
+        if (Array.isArray(arr)){
+          try{ localStorage.setItem(LS_REC, JSON.stringify(arr)); }catch(e){}
+          renderAll();
+        }
+      }catch(e){}
+    });
+  }
+  /* 記録の追加・変更のたびにWEB側へ保存する（キーが空の間は何もしない） */
+  function pushRemote(list){
+    if (!GITHUB_TOKEN || !window.fetch) return;
+    var body={message:"夫婦トレーニングの記録を更新", content:b64enc(JSON.stringify(list))};
+    if (remoteSha) body.sha=remoteSha;
+    fetch(GH_API,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)}).then(function(res){
+      if (res.ok){
+        return res.json().then(function(j){ if (j && j.content) remoteSha=j.content.sha; });
+      }
+      if (res.status===409 || res.status===422){
+        /* 相手の保存とぶつかったら、最新のshaを取り直して1回だけ送り直す */
+        return fetchRemoteFile().then(function(j){
+          if (j) remoteSha=j.sha||null;
+          var b2={message:"夫婦トレーニングの記録を更新", content:b64enc(JSON.stringify(loadRecords()))};
+          if (remoteSha) b2.sha=remoteSha;
+          return fetch(GH_API,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(b2)}).then(function(r2){
+            if (r2.ok) return r2.json().then(function(j2){ if (j2 && j2.content) remoteSha=j2.content.sha; });
+          });
+        });
+      }
+    }).catch(function(){});
+  }
+  function todayStr(d){
+    d = d||new Date();
+    var m=("0"+(d.getMonth()+1)).slice(-2), dd=("0"+d.getDate()).slice(-2);
+    return d.getFullYear()+"-"+m+"-"+dd;
+  }
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtDate(s){
+    var p=s.split("-"); return (+p[1])+"月"+(+p[2])+"日";
+  }
+  function weekStartStr(){
+    var d=new Date(); var idx=weekIndex(d);
+    d.setDate(d.getDate()-idx); return todayStr(d);
+  }
+  function weekCount(personKey){
+    var ws=weekStartStr(), recs=loadRecords(), days={};
+    /* 「動いた日」は、種目が1つ以上できている日だけ数える。
+       チェックを入れた時に作られる下書き記録（doneCount=0）が残っていても数えない。 */
+    recs.forEach(function(r){ if(r.person===personKey && r.date>=ws && r.doneCount>0) days[r.date]=1; });
+    return Object.keys(days).length;
+  }
+  /* チェックの付け外しだけで作られた空の記録（種目0・体重なし・メモなし）を掃除する。
+     フォームで保存した記録（体重やメモがあるもの）は消さない。 */
+  function pruneEmptyStubs(){
+    var recs=loadRecords();
+    var kept=recs.filter(function(r){
+      var doneN = r.done ? r.done.length : (r.doneCount||0);
+      if (doneN>0) return true;
+      if (r.weight) return true;
+      if (r.memo) return true;
+      /* toggleDone が作る下書きは weight:null / memo:"" が入っている。それ以外（フォーム保存）は残す */
+      if (r.weight===null && r.memo==="") return false;
+      return true;
+    });
+    if (kept.length!==recs.length){
+      try{ localStorage.setItem(LS_REC, JSON.stringify(kept)); }catch(e){}
+      pushRemote(kept);
+    }
+  }
+  function latestWeight(personKey){
+    var recs=loadRecords().filter(function(r){return r.person===personKey && r.weight;});
+    recs.sort(function(a,b){return a.date<b.date?-1:1;});
+    return recs.length? recs[recs.length-1] : null;
+  }
+  function todayRecord(personKey){
+    var t=todayStr(), recs=loadRecords();
+    for (var i=0;i<recs.length;i++) if(recs[i].person===personKey && recs[i].date===t) return recs[i];
+    return null;
+  }
+
+  /* ===== 合言葉（初回のみ・質問「子供の名前は？（カタカナ）」への答えで判定） ===== */
+  function sha256(text){
+    if (window.crypto && crypto.subtle && window.TextEncoder){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf), function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+      });
+    }
+    var h=0,i; for(i=0;i<text.length;i++){ h=(h*31 + text.charCodeAt(i))|0; }
+    return Promise.resolve("f"+h);
+  }
+  var gate=document.getElementById("gate");
+  var app=document.getElementById("app");
+  var tabs=document.getElementById("tabs");
+  function showApp(){ gate.hidden=true; app.hidden=false; tabs.hidden=false; }
+  if (localStorage.getItem(LS_OK)==="1" && localStorage.getItem(LS_HASH)){
+    showApp();
+  } else {
+    gate.hidden=false;
+  }
+  /* 答えそのものは置かず、照合用のハッシュだけを持つ */
+  var ANSWER_HASH="16e6c19c631556852105ddd5094c62fa00f25093bf170a99b254cd0841524c30";
+  function normalizeAnswer(s){
+    s = String(s||"").replace(/[\s　]/g,"");
+    s = s.replace(/[ぁ-ゖ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)+0x60); });
+    return s;
+  }
+  /* ===== 合言葉の入力ミス制限（5回ミスで24時間ロック、エラーは合言葉画面に表示） ===== */
+  var MAX_FAIL=5, LOCK_MS=24*60*60*1000;
+  function lockUntil(){
+    var v=parseInt(localStorage.getItem(LS_LOCK)||"0",10);
+    return isNaN(v)?0:v;
+  }
+  function lockRemainingMs(){
+    var until=lockUntil(), now=Date.now();
+    if (until && now>=until){ localStorage.removeItem(LS_LOCK); localStorage.removeItem(LS_FAIL); return 0; }
+    return until? until-now : 0;
+  }
+  function fmtRemaining(ms){
+    var min=Math.ceil(ms/60000);
+    var h=Math.floor(min/60), m=min%60;
+    if (h>0 && m>0) return "約"+h+"時間"+m+"分";
+    if (h>0) return "約"+h+"時間";
+    return "約"+m+"分";
+  }
+  /* 遮断が発生した時だけ、通知先へ1回だけ知らせる（画面には出さない）。
+     通知先URLはここ1か所で設定する。空の間は送信しない。 */
+  var NOTIFY_WEBHOOK_URL="";
+  function notifyLockout(){
+    if (!NOTIFY_WEBHOOK_URL) return;
+    try{
+      var now=new Date();
+      var pad=function(n){ return ("0"+n).slice(-2); };
+      var when=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日 "
+        +pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds());
+      var body="夫婦トレーニングで合言葉を5回ミスしたアクセス者を1日遮断しました（"+when+"）";
+      if (window.fetch){
+        fetch(NOTIFY_WEBHOOK_URL, {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({content:body}),
+          keepalive:true
+        }).catch(function(){});
+      }
+    }catch(e){}
+  }
+  function refreshGateLock(){
+    var err=document.getElementById("gate-err");
+    var input=document.getElementById("pass1");
+    var btn=document.querySelector(".gate-btn");
+    var rem=lockRemainingMs();
+    if (rem>0){
+      err.textContent="合言葉の入力ミスが5回続いたため、しばらく入れません。あと "+fmtRemaining(rem)+" たつと、また入力できます。";
+      input.disabled=true; if (btn) btn.disabled=true;
+      return true;
+    }
+    input.disabled=false; if (btn) btn.disabled=false;
+    return false;
+  }
+  if (!gate.hidden) refreshGateLock();
+
+  document.getElementById("gate-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err=document.getElementById("gate-err");
+    if (refreshGateLock()) return;
+    var input=normalizeAnswer(document.getElementById("pass1").value);
+    sha256(input).then(function(h){
+      if (h!==ANSWER_HASH){
+        var fails=(parseInt(localStorage.getItem(LS_FAIL)||"0",10)||0)+1;
+        if (fails>=MAX_FAIL){
+          localStorage.setItem(LS_LOCK, String(Date.now()+LOCK_MS));
+          localStorage.setItem(LS_FAIL,"0");
+          notifyLockout();
+          refreshGateLock();
+          return;
+        }
+        localStorage.setItem(LS_FAIL, String(fails));
+        err.textContent="合言葉が違います。もう一度入れてください。（ミス "+fails+" 回／あと "+(MAX_FAIL-fails)+" 回ミスすると1日入れなくなります）";
+        return;
+      }
+      localStorage.removeItem(LS_FAIL);
+      localStorage.removeItem(LS_LOCK);
+      localStorage.setItem(LS_HASH,h);
+      localStorage.setItem(LS_OK,"1");
+      err.textContent="";
+      showApp(); renderAll(); syncFromRemote();
+    });
+  });
+
+  /* ===== 画面の状態 ===== */
+  var current="shinichi";
+  var currentView="home";
+
+  function renderProfiles(){
+    var now=new Date(), html="";
+    ORDER.forEach(function(k){
+      var p=PEOPLE[k], age=ageOf(p.birth, now);
+      var lw=latestWeight(k);
+      html+='<div class="profile '+(k==="emi"?"emi":"")+'">'
+        +'<div class="name">'+p.name+'</div>'
+        +'<div class="meta">'+age+'歳 ・ '+p.sex+'</div>'
+        +'<div class="height"><span style="font-size:12px;color:var(--ink-soft);font-weight:700">身長</span><span class="num">'+p.height+'</span><span class="unit">cm</span></div>'
+        +'<span class="badge">'+intensityOf(p,age)+'</span>'
+        +'<div class="week">今週は <span>'+weekCount(k)+'日</span> 動きました</div>'
+        +(lw? '<div class="latest">体重 '+lw.weight+'kg（'+fmtDate(lw.date)+'）</div>' : '<div class="latest">体重はまだ記録がありません</div>')
+        +'</div>';
+    });
+    document.getElementById("profiles").innerHTML=html;
+  }
+
+  function renderHome(){
+    var p=PEOPLE[current], now=new Date(), age=ageOf(p.birth, now);
+    var wi=weekIndex(now), day=WEEK[wi];
+    document.getElementById("prog-title").textContent = p.name+"の今日のメニュー";
+    document.getElementById("prog-chip").textContent = "今日は「"+day.t+"」";
+    document.getElementById("prog-sub").textContent = age+"歳・"+p.sex+"向け ／ "+intensityOf(p,age)+"。種目を押すと、イラスト付きの説明が開きます。";
+    var prog=programFor(p);
+    var rec=todayRecord(current);
+    var done = rec && rec.done ? rec.done : [];
+    var list=document.getElementById("ex-list"), html="";
+    if (day.rest){
+      html='<li class="ex"><div class="no">1</div><div class="body"><div class="exname">今日はお休みの日です</div>'
+        +'<div class="dose">軽い散歩やストレッチだけでも十分です</div>'
+        +'<div class="point">休む日も、続ける力になります。</div></div></li>';
+      document.getElementById("progress-txt").textContent="今日はお休みの日。無理しないのが正解です。";
+      document.getElementById("progress-fill").style.width="100%";
+    } else {
+      prog.forEach(function(ex,i){
+        var isDone = done.indexOf(i)>=0;
+        html+='<li class="ex'+(isDone?" done":"")+'" data-open="'+i+'"><div class="no">'+(i+1)+'</div>'
+          +'<div class="body"><div class="exname">'+ex.name+'</div><div class="dose">'+ex.dose+'</div><div class="point">'+ex.point+'</div></div>'
+          +'<div class="thumb" aria-hidden="true">'+(ART[ex.art]||"")+'</div>'
+          +'<button type="button" class="done-btn" data-ex="'+i+'">'+(isDone?"✓ できた":"できた")+'</button></li>';
+      });
+      document.getElementById("progress-txt").textContent="今日は "+done.length+" / "+prog.length+" 種目できました";
+      document.getElementById("progress-fill").style.width=(prog.length? Math.round(done.length/prog.length*100):0)+"%";
+    }
+    list.innerHTML=html;
+    var btns=list.querySelectorAll(".done-btn");
+    for (var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){
+        toggleDone(parseInt(this.getAttribute("data-ex"),10));
+      });
+    }
+    var rows=list.querySelectorAll("[data-open]");
+    for (var j=0;j<rows.length;j++){
+      rows[j].addEventListener("click", function(ev){
+        if (ev.target && ev.target.closest && ev.target.closest(".done-btn")) return;
+        openDetail(parseInt(this.getAttribute("data-open"),10));
+      });
+    }
+    var other = current==="shinichi" ? PEOPLE.emi : PEOPLE.shinichi;
+    var oRec=todayRecord(other.key);
+    var oDone = oRec && oRec.done ? oRec.done.length : 0;
+    document.getElementById("partner-note").textContent =
+      oDone>0 ? other.name+"は今日 "+oDone+"種目できています。"
+              : other.name+"は今日まだ記録がありません。";
+    applyMotionPref();
+  }
+
+  function toggleDone(idx){
+    var recs=loadRecords(), t=todayStr(), rec=null, i;
+    for (i=0;i<recs.length;i++) if(recs[i].person===current && recs[i].date===t) rec=recs[i];
+    if (!rec){ rec={person:current, date:t, done:[], doneCount:0, cond:"ふつう", weight:null, memo:""}; recs.push(rec); }
+    if (!rec.done) rec.done=[];
+    var pos=rec.done.indexOf(idx);
+    if (pos>=0) rec.done.splice(pos,1); else rec.done.push(idx);
+    rec.doneCount=rec.done.length;
+    /* チェックを全部外したら、下書きだけの空記録は残さず消す
+       （体重・メモが付いている記録はフォーム保存分なので残す） */
+    if (rec.done.length===0 && rec.weight===null && rec.memo===""){
+      var ix=recs.indexOf(rec);
+      if (ix>=0) recs.splice(ix,1);
+    }
+    saveRecords(recs);
+    renderHome(); renderProfiles(); renderDetail();
+  }
+
+  /* ===== 種目の詳細（イラスト＋完了ボタン） ===== */
+  var detailIdx=null;
+  var detailReturnTo="home";
+  function openDetail(i){
+    if (currentView!=="detail") detailReturnTo=currentView||"home";
+    detailIdx=i;
+    renderDetail();
+    setView("detail");
+  }
+  function backFromDetail(){
+    setView(detailReturnTo||"home");
+  }
+  function renderDetail(){
+    if (detailIdx==null) return;
+    var prog=programFor(PEOPLE[current]), ex=prog[detailIdx];
+    if (!ex) return;
+    document.getElementById("detail-art").innerHTML = ART[ex.art]||"";
+    document.getElementById("detail-name").textContent = ex.name;
+    document.getElementById("detail-dose").textContent = ex.dose;
+    document.getElementById("detail-point").textContent = ex.point;
+    var rec=todayRecord(current);
+    var done = rec && rec.done ? rec.done : [];
+    var isDone = done.indexOf(detailIdx)>=0;
+    document.getElementById("detail-done").textContent = isDone ? "✓ できました（押すと取り消し）" : "できた！";
+    applyMotionPref();
+  }
+  document.getElementById("detail-back").addEventListener("click", function(){ backFromDetail(); });
+  /* 詳細（イラスト）画面では、ボタンや文字のない空白部分をタッチしても
+     開く前にいた画面（メニュー等）に戻れるようにする。ホーム固定にはしない。
+     操作要素（ボタン・入力欄・タブなど）と文字部分のタッチは通常通り。 */
+  document.addEventListener("click", function(ev){
+    if (currentView!=="detail") return;
+    var t=ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest("button, a, input, select, textarea, label, nav")) return;
+    if (t.closest("[data-open]")) return; /* 種目を開くタップ自体を「空白タップ」と誤判定しない */
+    if (t.closest("#detail-name, #detail-dose, #detail-point")) return;
+    backFromDetail();
+  });
+  document.getElementById("detail-done").addEventListener("click", function(){
+    if (detailIdx!=null) toggleDone(detailIdx);
+  });
+
+  function renderMenu(){
+    var p=PEOPLE[current], age=ageOf(p.birth, new Date());
+    document.getElementById("menu-title").textContent=p.name+"の1週間メニュー";
+    document.getElementById("menu-sub").textContent=age+"歳・"+p.sex+"向け ／ "+intensityOf(p,age)+"。日によって内容が変わるローテーションです。お休みの日（水・日）は今までどおりです。";
+    var wi=weekIndex(new Date()), html="";
+    WEEK.forEach(function(w,i){
+      var names="";
+      if (!w.rest){
+        names=programFor(p,i).map(function(ex){ return ex.name; }).join(" ・ ");
+      }
+      html+='<div class="day'+(w.rest?" rest":"")+(i===wi?" today":"")+'">'
+        +'<div class="dhead"><span class="dname">'+w.d+"曜日</span>"+(i===wi?'<span class="today-tag">今日</span>':"")+'</div>'
+        +'<div class="dmenu">'+w.t+'</div>'
+        +(names? '<div class="dmenu" style="font-size:13px;margin-top:4px">'+names+'</div>' : "")
+        +'</div>';
+    });
+    document.getElementById("week-list").innerHTML=html;
+  }
+
+  function renderRecord(){
+    var p=PEOPLE[current];
+    document.getElementById("record-sub").textContent="今は "+p.name+" の記録を付けます。";
+    document.getElementById("f-date").value=todayStr();
+    var html="";
+    ORDER.forEach(function(k){
+      var pp=PEOPLE[k], lw=latestWeight(k);
+      html+='<div class="bs"><div class="n">'+pp.name+'</div>'
+        +'<div class="v">'+weekCount(k)+'<small> 日 ／ 今週運動</small></div>'
+        +'<div style="font-size:12px;color:var(--ink-soft)">'+(lw? "体重 "+lw.weight+"kg（"+fmtDate(lw.date)+"）":"体重は未記録")+'</div></div>';
+    });
+    document.getElementById("both-summary").innerHTML=html;
+
+    var recs=loadRecords().slice().sort(function(a,b){
+      if (a.date!==b.date) return a.date<b.date?1:-1;
+      return a.person<b.person?-1:1;
+    }).slice(0,30);
+    var ul=document.getElementById("hist-list"), hh="";
+    recs.forEach(function(r,idx){
+      var pp=PEOPLE[r.person];
+      var parts=[];
+      if (r.doneCount) parts.push("運動 "+r.doneCount+"種目できた");
+      if (r.weight) parts.push("体重 "+r.weight+"kg");
+      if (r.cond) parts.push("調子："+esc(r.cond));
+      if (r.memo) parts.push(esc(r.memo));
+      hh+='<li><div class="hhead"><span class="'+(r.person==="shinichi"?"who-shin":"who-emi")+'">'+pp.name+'</span><span>'+fmtDate(r.date)+'</span></div>'
+        +'<div class="hbody">'+(parts.length? parts.join(" ・ ") : "記録のみ")+'</div>'
+        +'<button type="button" class="del" data-del="'+r.person+"|"+r.date+'">この記録を消す</button></li>';
+    });
+    ul.innerHTML=hh;
+    document.getElementById("hist-empty").style.display = recs.length? "none":"block";
+    var dels=ul.querySelectorAll("[data-del]");
+    for (var i=0;i<dels.length;i++){
+      dels[i].addEventListener("click", function(){
+        var parts=this.getAttribute("data-del").split("|");
+        var list=loadRecords().filter(function(r){ return !(r.person===parts[0] && r.date===parts[1]); });
+        saveRecords(list); renderAll();
+      });
+    }
+  }
+
+  document.getElementById("record-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var date=document.getElementById("f-date").value || todayStr();
+    var w=document.getElementById("f-weight").value;
+    var cond=document.getElementById("f-cond").value;
+    var memo=document.getElementById("f-memo").value.trim();
+    var recs=loadRecords(), rec=null, i;
+    for (i=0;i<recs.length;i++) if(recs[i].person===current && recs[i].date===date) rec=recs[i];
+    if (!rec){ rec={person:current, date:date, done:[], doneCount:0}; recs.push(rec); }
+    if (w) rec.weight=parseFloat(w);
+    rec.cond=cond; if (memo) rec.memo=memo;
+    if (!rec.done) rec.done=[]; rec.doneCount=rec.done.length;
+    saveRecords(recs);
+    document.getElementById("saved-msg").textContent="保存しました ✓";
+    document.getElementById("f-weight").value=""; document.getElementById("f-memo").value="";
+    renderProfiles(); renderRecord(); renderHome();
+    setTimeout(function(){ document.getElementById("saved-msg").textContent=""; }, 2500);
+  });
+
+  /* ===== 切り替え・タブ ===== */
+  function setPerson(k){
+    current=k;
+    try{ localStorage.setItem(LS_PERSON,k); }catch(e){}
+    document.body.setAttribute("data-person", k==="emi"?"emi":"shinichi");
+    document.getElementById("sw-shin").className = k==="shinichi" ? "on-shin":"";
+    document.getElementById("sw-emi").className = k==="emi" ? "on-emi":"";
+    renderHome(); renderMenu(); renderRecord(); renderDetail();
+  }
+  document.getElementById("sw-shin").addEventListener("click", function(){ setPerson("shinichi"); });
+  document.getElementById("sw-emi").addEventListener("click", function(){ setPerson("emi"); });
+
+  var tabBtns=document.querySelectorAll("nav.tabs button");
+  function setView(v){
+    currentView=v;
+    ["home","menu","record","detail"].forEach(function(name){
+      document.getElementById("view-"+name).hidden = name!==v;
+    });
+    /* 詳細画面ではトップのヘッダーも出さない（種目に必要なものだけに絞る） */
+    document.getElementById("app-header").hidden = v==="detail";
+    for (var i=0;i<tabBtns.length;i++) tabBtns[i].classList.toggle("active", tabBtns[i].getAttribute("data-view")===v);
+    window.scrollTo(0,0);
+  }
+  for (var i=0;i<tabBtns.length;i++){
+    tabBtns[i].addEventListener("click", function(){ setView(this.getAttribute("data-view")); });
+  }
+
+  function renderAll(){
+    var now=new Date();
+    var days=["日","月","火","水","木","金","土"];
+    document.getElementById("today-line").textContent =
+      (now.getMonth()+1)+"月"+now.getDate()+"日（"+days[now.getDay()]+"）　今日もいい1日にしましょう";
+    renderProfiles(); renderHome(); renderMenu(); renderRecord();
+  }
+  pruneEmptyStubs();
+  var savedPerson=null;
+  try{ savedPerson=localStorage.getItem(LS_PERSON); }catch(e){}
+  setPerson(savedPerson==="emi" ? "emi" : "shinichi");
+  renderAll();
+  syncFromRemote();
+})();
+</script>
+</body>
+</html>
